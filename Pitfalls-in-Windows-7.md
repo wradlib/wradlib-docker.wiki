@@ -10,7 +10,14 @@ Similar problem: Installing docker with admin rights adds docker to the admin ac
 
 ### Tags
 
-`wradlib:latest` did not work for me, I had to use wradlib:latest_py36.
+`wradlib:latest` did not work for me. I just started the container via
+
+```
+$ docker pull wradlib/wradlib-docker
+$ docker run wradlib/wradlib-docker
+```
+
+When I use the `:latest` tag instead, I get `not found`.
 
 ### Memory
 
@@ -79,7 +86,7 @@ Then paste that address into your host machine's browser, together with `:8888`.
 
 ### How to pass the paths to be mounted from the host machine on Windows?
 
-...
+Obviously, using Docker Toolbox only allows mounting host directories below the home directory. Appears to be different for Docker on Windows10.
 
 ### Still not working
 
