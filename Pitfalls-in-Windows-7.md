@@ -67,7 +67,15 @@ Turned out I have to re-create the machine (https://github.com/docker/machine/is
 
 ### Checking for IP adress of the docker machine
 
-...
+Get the IP adress via
+```
+$ docker-machine ip default
+```
+
+Then paste that address into your host machine's browser, together with `:8888`. Example:
+```
+192.168.99.100:8888
+```
 
 ### How to pass the paths to be mounted from the host machine on Windows?
 
