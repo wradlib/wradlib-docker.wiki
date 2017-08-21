@@ -47,7 +47,27 @@ docker run -i -t -p 8888:8888 0baf4d4f0b20 /opt/conda/envs/wradlib/bin/jupyter n
 (do not forget to insert the image id from *your* system)
 
 
-### Beware
+### Re-create docker-machine from time to time
 
-These are only the steps I#ve tried so far. I was not successful running it, yet. I am still trying... this page is just for me not to forget what I've already tried...
+With a couple of tries starting the notebook server from the docker-machine, I suddenly ran into a `MemoryError` again. Restarting the docker-machine returned
+
+```
+$ docker-machine restart default
+Restarting "default"...
+(default) Check network to re-create if needed...
+(default) Waiting for an IP...
+Waiting for SSH to be available...
+Detecting the provisioner...
+Unable to verify the Docker daemon is listening: Maximum number of retries (10)
+exceeded
+```
+
+Turned out I have to re-create the machine (https://github.com/docker/machine/issues/2879). So I did (see above).
+
+
+### Still not working
+
+These are only the steps I've tried so far. I was not successful running it, yet. I am still trying... this page is just for me not to forget what I've already tried...
+
+Right now, starting the notebook server on the docker machine seems to work, but I cannot connect to the notebook server from my host machine's browser (unable to connect).  
 
