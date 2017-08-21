@@ -65,6 +65,14 @@ exceeded
 Turned out I have to re-create the machine (https://github.com/docker/machine/issues/2879). So I did (see above).
 
 
+### Checking for IP adress of the docker machine
+
+...
+
+### How to pass the paths to be mounted from the host machine on Windows?
+
+...
+
 ### Still not working
 
 These are only the steps I've tried so far. I was not successful running it, yet. I am still trying... this page is just for me not to forget what I've already tried...
