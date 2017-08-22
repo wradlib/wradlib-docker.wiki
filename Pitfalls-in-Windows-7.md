@@ -86,7 +86,11 @@ Then paste that address into your host machine's browser, together with `:8888`.
 
 ### How to pass the paths to be mounted from the host machine on Windows?
 
-Obviously, using Docker Toolbox only allows mounting host directories below the home directory. Appears to be different for Docker on Windows10.
+Obviously, using Docker Toolbox only allows mounting host directories below the home directory. Appears to be different for Docker on Windows 10, but for Windows 7, it appears you have to work in the home directory.
+
+### Permissions on mounted directories
+
+Due to the weird permissions constellation during the Docker set-up, I had to expicitely share the `home` directory of my user with the local admin account that had been used to install Docker.
 
 ### Still not working
 
