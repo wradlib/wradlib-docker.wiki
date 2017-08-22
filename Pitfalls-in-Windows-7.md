@@ -8,9 +8,15 @@ Docker Quick Start Terminal (QST) uses the `bash` which comes with `git`, and ex
 
 Similar problem: Installing docker with admin rights adds docker to the admin accounts' path, only. In order to use docker with another user, you have to add docker to your system path or your user path manually.  
 
-### Tags
+### Referencing the docker image
 
-`wradlib:latest` did not work for me. I just started the container via
+When running the image like
+
+```
+$ docker run -i -t -p 8888:8888 -v /host/path/to/notebooks:/home/notebooks -v /host/path/to/wradlib-data:/home/wradlib-data -e WRADLIB_DATA=/home/wradlib-data wradlib:latest /opt/conda/envs/wradlib/bin/jupyter notebook --notebook-dir=/home/notebooks --ip='*' --port=8888 --no-browser
+```
+
+I had to replace the `wradlib:latest` part by `wradlib/wradlib-docker`. Short test:
 
 ```
 $ docker pull wradlib/wradlib-docker
@@ -27,32 +33,6 @@ I had to remove the default VM and create a new one with more memory. Otherwise 
 $ docker-machine rm default
 $ docker-machine create -d virtualbox --virtualbox-cpu-count=2 --virtualbox-memory=4096 default
 ```
-
-### Using image ID instead of name
-
-I repeatedly ran into the problem that the image could not be found:
-
-```
-$ docker run wradlib/wradlib:latest_py36
-Unable to find image 'wradlib/wradlib:latest_py36' locally
-```
-
-Instead, I used the image id and it worked. Get the image id via
-
-```
-$ docker images
-REPOSITORY               TAG                 IMAGE ID            CREATED         SIZE
-wradlib/wradlib-docker   latest_py36         0baf4d4f0b20        7 weeks ago     2.97GB
-```
-
-Then run the image via
-
-```
-docker run -i -t -p 8888:8888 0baf4d4f0b20 /opt/conda/envs/wradlib/bin/jupyter notebook --ip='*' --port=8888 --no-browser
-```
-
-(do not forget to insert the image id from *your* system)
-
 
 ### Re-create docker-machine from time to time
 
@@ -86,7 +66,7 @@ Then paste that address into your host machine's browser, together with `:8888`.
 
 ### How to pass the paths to be mounted from the host machine on Windows?
 
-Obviously, using Docker Toolbox only allows mounting host directories below the home directory. Appears to be different for Docker on Windows 10, but for Windows 7, it appears you have to work in the home directory.
+Obviously, using Docker Toolbox only allows mounting host directories below the home directory. Appears to be different for Docker on Windows 10, but for Windows 7, I had to work in the home directory only.
 
 ### Permissions on mounted directories
 
