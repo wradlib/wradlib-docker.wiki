@@ -10,12 +10,12 @@ Similar problem: Installing docker with admin rights adds docker to the admin ac
 
 ### Referencing the docker image
 
-When running the image like
+Running the image like
 
 ```
-$ docker run -i -t -p 8888:8888 -v /host/path/to/notebooks:/home/notebooks -v /host/path/to/wradlib-data:/home/wradlib-data -e WRADLIB_DATA=/home/wradlib-data wradlib:latest /opt/conda/envs/wradlib/bin/jupyter notebook --notebook-dir=/home/notebooks --ip='*' --port=8888 --no-browser
+$ docker run [...] wradlib:latest [...]
 ```
-
+does not workl
 I had to replace the `wradlib:latest` part by `wradlib/wradlib-docker`. Short test:
 
 ```
