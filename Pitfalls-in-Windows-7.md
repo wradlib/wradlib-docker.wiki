@@ -27,42 +27,12 @@ When I use the `:latest` tag instead, I get `not found`.
 
 ### Memory
 
-I had to remove the default VM and create a new one with more memory. Otherwise I'd run into a `no space left on device` error.
+I had to remove the default VM and create a new one with more memory. Otherwise I'd run into a `no space left on device` error. Instead of removing the default machine (via $ docker-machine rm default), you could also create a new one and name it e.g. `wradlibmachine`.
 
 ```
-$ docker-machine rm default
-$ docker-machine create -d virtualbox --virtualbox-cpu-count=2 --virtualbox-memory=4096 default
+$ docker-machine create -d virtualbox --virtualbox-cpu-count=2 --virtualbox-memory=4096 wradlibmachine
 ```
 
-### Re-create docker-machine from time to time
-
-With a couple of tries starting the notebook server from the docker-machine, I suddenly ran into a `MemoryError` again. Restarting the docker-machine returned
-
-```
-$ docker-machine restart default
-Restarting "default"...
-(default) Check network to re-create if needed...
-(default) Waiting for an IP...
-Waiting for SSH to be available...
-Detecting the provisioner...
-Unable to verify the Docker daemon is listening: Maximum number of retries (10)
-exceeded
-```
-
-Turned out I have to re-create the machine (https://github.com/docker/machine/issues/2879). So I did (see above).
-
-
-### Checking for IP adress of the docker machine
-
-Get the IP adress via
-```
-$ docker-machine ip default
-```
-
-Then paste that address into your host machine's browser, together with `:8888`. Example:
-```
-192.168.99.100:8888
-```
 
 ### How to mount host directories to the Docker container?
 
@@ -99,6 +69,39 @@ I tried for a long time mounting volumes, but had problems with the file permiss
  
 
 Obviously, using Docker Toolbox only allows mounting host directories below the home directory. Appears to be different for Docker on Windows 10, but for Windows 7, I had to work in the home directory only.
+
+
+### Re-create docker-machine from time to time
+
+With a couple of tries starting the notebook server from the docker-machine, I suddenly ran into a `MemoryError` again. Restarting the docker-machine returned
+
+```
+$ docker-machine restart default
+Restarting "default"...
+(default) Check network to re-create if needed...
+(default) Waiting for an IP...
+Waiting for SSH to be available...
+Detecting the provisioner...
+Unable to verify the Docker daemon is listening: Maximum number of retries (10)
+exceeded
+```
+
+Turned out I have to re-create the machine (https://github.com/docker/machine/issues/2879). So I did (see above).
+
+
+### Checking for IP adress of the docker machine
+
+Get the IP adress via
+```
+$ docker-machine ip default
+```
+
+Then paste that address into your host machine's browser, together with `:8888`. Example:
+```
+192.168.99.100:8888
+```
+
+
 
 ### Permissions on mounted directories
 
