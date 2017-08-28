@@ -5,6 +5,6 @@ Welcome to the wradlib wiki!
 
 So far, this wiki is a loose collection of articles.
 
-- [[Running wradlib-docker unter Windows 7 with Docker Toolbox | dev. windows7]]
+- [[Running wradlib-docker unter Windows 7 with Docker Toolbox | dev. Running wradlib-docker with Windows 7 and Docker Toolbox]]
 
 Use also the right sidebar navigation to find your way.
