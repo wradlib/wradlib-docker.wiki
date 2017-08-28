@@ -66,6 +66,38 @@ Then paste that address into your host machine's browser, together with `:8888`.
 
 ### How to pass the paths to be mounted from the host machine on Windows?
 
+I tried for a long time mounting volumes, but had problems with the file permissions on the mounted directory. This I finally set it up (found [here](https://stackoverflow.com/questions/30864466/whats-the-best-way-to-share-files-from-windows-to-boot2docker-vm/30865500#30865500):
+
+1. Stop the current docker machine (let's say it's name is `wradlibmachine`:
+ 
+   `$ docker-machine stop wradlibmachine`
+
+2. Open the VirtualBox GUI. Right-click the corresponding docker machine (should be powered off), then go for 
+
+   `Settings > Shared Folders > Add new shared folder` 
+
+   Add a name and the corresponding path on your host system (e.g. the paths to your notebooks and to your
+   wradlib-data. Check `auto-mount` for each.
+
+3. Via Docker Quickstart Terminal, start your docker machine and ssh into it: 
+   
+   `$ docker-machine start wradlibmachine`
+   `$ docker-machine ssh wradlibmachine`
+
+4. Now perform the mount from docker-side
+   
+   ```
+   $ sudo mkdir /notebooks_share`
+   $ sudo mount -t vboxsf win_share /notebooks_share
+   $ sudo mkdir /wradibdata_share
+   $ sudo mount -t vboxsf win_share /wradlibdata_share
+   ```
+
+   As far as I understand it, the mount is done on the virtual machine box. You can then refer to this mount anytime later when you are running containers. E.g. when you mount the volumes to the wradlib container like this:
+
+5. `$ docker run -i -t -p 8888:8888 --volume /notebook_share:/home/notebooks --volume /wradlibdata_share:/home/wradlib-data -e WRADLIB_DATA=/home/wradlib-data wradlib/wradlib-docker`
+ 
+
 Obviously, using Docker Toolbox only allows mounting host directories below the home directory. Appears to be different for Docker on Windows 10, but for Windows 7, I had to work in the home directory only.
 
 ### Permissions on mounted directories
