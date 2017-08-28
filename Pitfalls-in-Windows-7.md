@@ -57,15 +57,19 @@ I tried for a long time mounting volumes, but had problems with the file permiss
 4. Now perform the mount from docker-side
    
    ```
-   $ sudo mkdir /notebooks_share`
-   $ sudo mount -t vboxsf win_share /notebooks_share
-   $ sudo mkdir /wradibdata_share
-   $ sudo mount -t vboxsf win_share /wradlibdata_share
+   $ sudo mkdir /notebooks_share
+   $ sudo mount -t vboxsf notebooks /notebooks_share
+   $ sudo mkdir /wradlib-data_share
+   $ sudo mount -t vboxsf wradlib-data /wradlib-data_share
    ```
 
    As far as I understand it, the mount is done on the virtual machine box. You can then refer to this mount anytime later when you are running containers. E.g. when you mount the volumes to the wradlib container like this:
 
-5. `$ docker run -i -t -p 8888:8888 --volume /notebook_share:/home/notebooks --volume /wradlibdata_share:/home/wradlib-data -e WRADLIB_DATA=/home/wradlib-data wradlib/wradlib-docker`
+5. This is the way to include these volumes on your wradlib-docker container:
+
+   ```
+   $ docker run -i -t -p 8888:8888 --volume /notebook_share:/home/notebooks --volume /wradlib-data_share:/home/wradlib-data -e WRADLIB_DATA=/home/wradlib-data wradlib/wradlib-docker
+   ```
  
 
 Obviously, using Docker Toolbox only allows mounting host directories below the home directory. Appears to be different for Docker on Windows 10, but for Windows 7, I had to work in the home directory only.
