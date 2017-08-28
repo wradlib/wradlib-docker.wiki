@@ -68,7 +68,7 @@ I tried for a long time mounting volumes, but had problems with the file permiss
 5. This is the way to include these volumes on your wradlib-docker container:
 
    ```
-   $ docker run -i -t -p 8888:8888 --volume /notebook_share:/home/notebooks --volume /wradlib-data_share:/home/wradlib-data -e WRADLIB_DATA=/home/wradlib-data wradlib/wradlib-docker
+   $ docker run -i -t -p 8888:8888 --volume /notebooks_share:/home/notebooks --volume /wradlib-data_share:/home/wradlib-data -e WRADLIB_DATA=/home/wradlib-data wradlib/wradlib-docker
    ```
  
 
