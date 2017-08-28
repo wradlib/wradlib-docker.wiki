@@ -15,15 +15,13 @@ Running the image like
 ```
 $ docker run [...] wradlib:latest [...]
 ```
-does not workl
-I had to replace the `wradlib:latest` part by `wradlib/wradlib-docker`. Short test:
+
+does not work. I had to replace the `wradlib:latest` part by `wradlib/wradlib-docker`. Short test:
 
 ```
 $ docker pull wradlib/wradlib-docker
 $ docker run wradlib/wradlib-docker
 ```
-
-When I use the `:latest` tag instead, I get `not found`.
 
 ### Memory
 
