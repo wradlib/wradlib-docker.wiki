@@ -34,7 +34,7 @@ $ docker-machine create -d virtualbox --virtualbox-cpu-count=2 --virtualbox-memo
 
 ### How to mount host directories to the Docker container?
 
-I tried for a long time mounting volumes, but had problems with the file permissions on the mounted directory. This I finally set it up (found [here](https://stackoverflow.com/questions/30864466/whats-the-best-way-to-share-files-from-windows-to-boot2docker-vm/30865500#30865500):
+I tried for some time mounting volumes, but had problems with the file permissions on the mounted directory. This how I finally set it up (thanks to [here](https://stackoverflow.com/questions/30864466/whats-the-best-way-to-share-files-from-windows-to-boot2docker-vm/30865500#30865500):
 
 1. Stop the current docker machine (let's say it's name is `wradlibmachine`:
  
