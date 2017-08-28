@@ -1,4 +1,4 @@
-This page provides some experiences with Windows 7
+This page provides some experiences with Windows 7 and Docker Toolbox.
 
 ### Git/bash installation
 
@@ -64,7 +64,7 @@ Then paste that address into your host machine's browser, together with `:8888`.
 192.168.99.100:8888
 ```
 
-### How to pass the paths to be mounted from the host machine on Windows?
+### How to mount host directories to the Docker container?
 
 I tried for a long time mounting volumes, but had problems with the file permissions on the mounted directory. This I finally set it up (found [here](https://stackoverflow.com/questions/30864466/whats-the-best-way-to-share-files-from-windows-to-boot2docker-vm/30865500#30865500):
 
