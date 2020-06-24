@@ -1,22 +1,17 @@
 # wradlib-docker
 
-This repo consists of five feature branches:
+This repo holds data for creation of three docker images:
 
 * base
-  + miniconda install
+  + miniforge3 install
   + based on `centos7`
 * min
   + conda wradlib environment 
   + based on `base`
-* notebook
-  + added notebook to conda environment 
-  + based on `min`
 * full
-  + added missing wradlib build dependencies 
-  + based on `notebook`
-* training
-  + added scientific python packages 
-  + based on `full`
+  + conda wradlib environment
+  + added notebook dependencies
+  + added wradlib build dependencies 
+  + based on `base`
 
-These branches contain dockerfiles which are build on [docker hub](https://hub.docker.com/r/wradlib/wradlib-docker/tags/).
 
